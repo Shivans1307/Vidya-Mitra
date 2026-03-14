@@ -1,103 +1,147 @@
 # VidyaMitra 🎓
 
-An AI-assisted career growth platform combining resume intelligence, mock interviews, and execution planning in one modern workflow.
+> An intelligent career growth platform powered by artificial intelligence, combining resume analysis, mock interviews, personalized learning paths, and career roadmaps.
 
-## Overview
+[![Status](https://img.shields.io/badge/status-active-brightgreen)]()
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)]()
+[![License](https://img.shields.io/badge/license-MIT-green)]()
 
-VidyaMitra helps professionals advance their careers through:
-- **Resume Analysis**: Skills extraction, gap detection, and improvement planning
-- **Mock Interviews**: AI-generated question practice with personalized feedback
-- **Career Roadmaps**: Customized 3-6 month plans with priority skills and milestones
-- **Learning Recommendations**: Role-aware resource suggestions
+## 🚀 Overview
 
-## Technology Stack
+VidyaMitra empowers professionals to accelerate their career growth through AI-powered insights and guided learning. Whether you're a student, entry-level professional, or seasoned expert, VidyaMitra provides personalized recommendations to reach your career goals.
+
+### Key Features
+
+- **🎯 Resume Intelligence** - AI-powered analysis reveals skill gaps, strengths, and actionable improvements
+- **💬 Mock Interviews** - Practice with realistic, role-specific interview questions with AI feedback
+- **📊 Career Roadmaps** - Personalized 3-6 month development plans with milestone tracking
+- **📚 Smart Learning** - Curated resource recommendations based on your career goals
+- **📈 Progress Tracking** - Monitor your growth across all dimensions
+
+## 🛠️ Technology Stack
 
 ### Frontend
-- **React 18** - UI framework
-- **Vite** - Build tool and dev server
-- **CSS3** - Modern styling with variables and grid/flexbox
-- **JavaScript ES6+** - Modern JavaScript
+- **React 18** - Modern UI framework with hooks and latest features
+- **Vite** - Lightning-fast build tool and dev server
+- **CSS3** - Advanced styling with CSS variables and grid/flexbox
+- **Lucide Icons** - Beautiful, consistent icon library
 
 ### Backend
-- **FastAPI** - Python async web framework
-- **Uvicorn** - ASGI server
-- **Pydantic** - Data validation
-- **Python 3.8+** - Programming language
+- **FastAPI** - Modern, high-performance Python web framework
+- **Uvicorn** - Lightning-fast ASGI application server
+- **Pydantic** - Robust data validation and settings management
+- **Python 3.8+** - Latest Python runtime
 
-## Quick Start (All Platforms)
+## 📦 Quick Start
 
-### Step 1: Clone/Open Project
+### Prerequisites
+- Node.js 16+
+- Python 3.8+
+- Git
+
+### Installation (All Platforms)
+
+**1. Clone or Open Project**
 ```bash
 cd "vidya mitra"
 ```
 
-### Step 2: Start Backend (Terminal 1)
-Navigate to backend folder and run the startup script:
-
-**Windows:**
+**2. Start Backend (Terminal 1)**
 ```bash
 cd backend
+# Windows
 start.bat
-```
 
-**macOS/Linux:**
-```bash
-cd backend
+# macOS/Linux
 chmod +x start.sh
 ./start.sh
 ```
+Backend runs at **http://localhost:8001**
 
-The backend will start at **http://localhost:8001**
-
-### Step 3: Start Frontend (Terminal 2)
-Navigate to frontend folder and run the startup script:
-
-**Windows:**
+**3. Start Frontend (Terminal 2)**
 ```bash
 cd frontend
+# Windows
 start.bat
-```
 
-**macOS/Linux:**
-```bash
-cd frontend
+# macOS/Linux
 chmod +x start.sh
 ./start.sh
 ```
+Frontend runs at **http://localhost:5173**
 
-The frontend will start at **http://localhost:5173**
+**4. Open Application**
+Navigate to http://localhost:5173 in your browser
 
-### Step 4: Open in Browser
-Open http://localhost:5173 in your web browser
-
-## Project Structure
+## 📁 Project Structure
 
 ```
 vidya-mitra/
-├── backend/
-│   ├── app/                 # Backend application
-│   │   ├── main.py         # FastAPI app setup
-│   │   ├── core/           # Configuration & security
-│   │   ├── routers/        # API endpoints
-│   │   ├── services/       # Business logic
-│   │   ├── models/         # Data schemas
-│   │   └── db/             # Data layer
-│   ├── run.py              # Server startup
-│   ├── start.bat           # Windows launcher
-│   ├── start.sh            # Unix/Linux launcher
-│   ├── requirements.txt    # Python dependencies
-│   ├── .env.example        # Configuration template
-│   └── SERVER.md           # Backend documentation
-│
-├── frontend/
+├── frontend/                    # React application
 │   ├── src/
-│   │   ├── App.jsx         # Main component
-│   │   ├── main.jsx        # Entry point
-│   │   ├── styles.css      # Global styling
-│   │   └── api/
-│   │       └── client.js   # API client
-│   ├── index.html          # HTML template
-│   ├── vite.config.js      # Build configuration
+│   │   ├── components/         # Reusable UI components
+│   │   │   ├── Header.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── AuthPanel.jsx
+│   │   │   ├── UI.jsx
+│   │   │   └── ...
+│   │   ├── api/                # API client
+│   │   │   └── client.js
+│   │   ├── App.jsx             # Main application
+│   │   ├── main.jsx            # Entry point
+│   │   └── styles.css          # Global styles
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── backend/                     # FastAPI application
+│   ├── app/
+│   │   ├── main.py             # FastAPI app setup
+│   │   ├── core/               # Configuration
+│   │   │   ├── config.py
+│   │   │   └── security.py
+│   │   ├── routers/            # API endpoints
+│   │   │   ├── auth.py
+│   │   │   ├── resumes.py
+│   │   │   ├── interviews.py
+│   │   │   ├── learning.py
+│   │   │   └── ...
+│   │   ├── services/           # Business logic
+│   │   │   ├── ai_engine.py
+│   │   │   ├── auth_service.py
+│   │   │   └── ...
+│   │   ├── models/             # Data schemas
+│   │   │   └── schemas.py
+│   │   └── db/                 # Data layer
+│   │       └── memory.py
+│   ├── run.py
+│   ├── requirements.txt
+│   └── SERVER.md
+│
+└── README.md (this file)
+```
+
+## 🔧 Configuration
+
+See [Backend Documentation](backend/SERVER.md) and [Frontend Documentation](frontend/FRONTEND.md) for detailed configuration options.
+
+## 🤝 Contributing
+
+We welcome contributions! Please ensure:
+- Code follows PEP 8 (Python) and Prettier (JavaScript) standards
+- All tests pass before submitting
+- Documentation is updated accordingly
+
+## 📝 License
+
+This project is licensed under the MIT License - see LICENSE file for details.
+
+## 📞 Support
+
+For issues, questions, or suggestions:
+- Open an issue in the repository
+- Check existing documentation in `/backend/SERVER.md` and `/frontend/FRONTEND.md`
+- Review the [Quick Start Guide](QUICK_START.md)
 │   ├── start.bat           # Windows launcher
 │   ├── start.sh            # Unix/Linux launcher
 │   ├── package.json        # NPM dependencies

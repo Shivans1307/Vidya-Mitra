@@ -1,38 +1,33 @@
-# VidyaMitra Frontend
+# VidyaMitra Frontend Documentation
 
-Modern React-based UI for the VidyaMitra AI-assisted career growth platform.
+Modern, professional React application for career growth and AI-powered insights.
 
-## Quick Start
+## 📋 Prerequisites
 
-### Prerequisites
-- Node.js 16+ 
-- npm or yarn
+- **Node.js** 16+ ([Download](https://nodejs.org/))
+- **npm** or **yarn** (comes with Node.js)
 
-### Installation & Running
+## 🚀 Installation & Setup
 
-#### On Windows
+### Automated Setup (Recommended)
+
+**Windows:**
 ```bash
-# 1. Navigate to frontend directory
 cd frontend
-
-# 2. Start the dev server (installs dependencies automatically)
 start.bat
 ```
 
-#### On macOS/Linux
+**macOS/Linux:**
 ```bash
-# 1. Navigate to frontend directory
 cd frontend
-
-# 2. Make the script executable
 chmod +x start.sh
-
-# 3. Start the dev server
 ./start.sh
 ```
 
-#### Manual Setup
+### Manual Setup
+
 ```bash
+# Navigate to frontend directory
 cd frontend
 
 # Install dependencies
@@ -42,112 +37,228 @@ npm install
 npm run dev
 ```
 
-The frontend will be available at **http://localhost:5173**
+Server runs at **http://localhost:5173**
 
-## Build for Production
-
-```bash
-# Create optimized production build
-npm run build
-
-# Preview production build locally
-npm run preview
-```
-
-## Project Structure
+## 🏗️ Project Structure
 
 ```
 frontend/
 ├── src/
-│   ├── main.jsx           # React entry point
-│   ├── App.jsx            # Main application component
-│   ├── styles.css         # Global styling
-│   └── api/
-│       └── client.js      # API client configuration
-├── index.html             # HTML template
-├── vite.config.js        # Vite configuration
-├── package.json          # NPM dependencies
-├── start.bat             # Windows startup script
-└── start.sh              # Unix/Linux startup script
+│   ├── components/          # Reusable components
+│   │   ├── Header.jsx       # Navigation header
+│   │   ├── Dashboard.jsx    # Main dashboard
+│   │   ├── AuthPanel.jsx    # Login/signup
+│   │   ├── UI.jsx           # UI utilities
+│   │   └── ...
+│   ├── api/
+│   │   └── client.js        # API communication
+│   ├── App.jsx              # Root component
+│   ├── main.jsx             # React entry point
+│   └── styles.css           # Global styles (1800+ lines)
+│
+├── index.html               # HTML template with SEO
+├── vite.config.js          # Build configuration
+├── package.json            # Dependencies & scripts
+├── start.bat               # Windows launcher
+├── start.sh                # Unix launcher
+└── FRONTEND.md             # This file
 ```
 
-## Features
+## ✨ Key Features
 
-### Dashboard
-- Real-time resume analysis and scoring
-- Mock interview practice with feedback
-- Career roadmap generation
-- Learning recommendations
-- Progress tracking
+### 🎯 Dashboard
+- **Metrics Overview** — Resume score, interview progress, active recommendations
+- **Action Cards** — Quick access to all AI tools
+- **Results Display** — View analysis, feedback, and recommendations
+- **Progress Tracking** — Monitor your growth journey
 
-### Resume Analysis
-- Skills extraction
-- Gap analysis
-- Resume planning with milestones
-- Improvement suggestions
+### 📄 Resume Analysis
+- AI-powered skill extraction and scoring
+- Gap analysis and improvement suggestions
+- Resume plan generation with priority milestones
+- Actionable recommendations
 
-### Interview Practice
-- AI-generated interview questions
-- Answer submission and evaluation
-- Detailed feedback on tone, confidence, and accuracy
-- Focus-area customization
+### 💬 Mock Interviews
+- AI-generated role-specific questions
+- Customizable focus areas (e.g., "system design", "behavioral")
+- Detailed feedback on responses
+- Confidence and quality assessments
 
-### Career Planning
-- Customized roadmaps by role and timeline
+### 🗺️ Career Planning
+- Personalized roadmaps based on target role and timeline
 - Priority skill identification
 - Phased action plans
-- Resource recommendations
+- Curated learning resources
 
-## Configuration
+## ⚙️ Configuration
 
 ### API Connection
-The frontend connects to the backend at `http://localhost:8001` by default.
 
-To change the API endpoint, create a `.env.local` file:
+By default, connects to backend at `http://localhost:8001`.
+
+To change the API endpoint, edit `src/api/client.js`:
+```javascript
+const API_BASE_URL = 'http://your-backend-url:8001';
 ```
+
+Or set environment variable:
+```bash
+# Create .env.local file
 VITE_API_BASE_URL=http://your-backend-url:8001
 ```
 
-### Styling
-Global styles are defined in `styles.css` with CSS variables:
-- Colors: `--primary`, `--accent`, `--bg`, etc.
-- Typography: `--text`, `--muted`
-- Spacing and sizing scales
+### Styling System
 
-Customize these variables in `:root {}` selector.
+Global styles use CSS variables in `:root {}`:
 
-## Development
+**Colors:**
+```css
+--primary: #5b21b6          /* Main brand color */
+--primary-light: #7c3aed   /* Light variant */
+--secondary: #06b6d4       /* Accent color */
+--success: #10b981         /* Success states */
+--error: #ef4444           /* Error states */
+```
 
-### Code Style
-- React hooks with functional components
-- Modern ES6+ JavaScript
-- Semantic HTML5
-- CSS Grid and Flexbox layouts
+**Spacing (4px base):**
+```css
+--spacing-xs: 4px
+--spacing-sm: 8px
+--spacing-md: 16px
+--spacing-lg: 24px
+--spacing-xl: 32px
+--spacing-2xl: 48px
+```
 
-### Adding New Components
+**Border Radius:**
+```css
+--radius-sm: 6px
+--radius-md: 8px
+--radius-lg: 12px
+--radius-xl: 16px
+```
 
-Create reusable components in `src/`:
+Customize in `src/styles.css` for theme changes.
+
+## 🛠️ Development
+
+### Component Architecture
+
+Functional components using React hooks:
+
 ```jsx
-function MyComponent({ prop1, prop2 }) {
-  return <div>{/* component content */}</div>;
+import { useState } from 'react';
+
+export function MyComponent({ title }) {
+  const [state, setState] = useState(null);
+
+  useEffect(() => {
+    // Side effects here
+  }, []);
+
+  return <div>{/* JSX */}</div>;
 }
 ```
 
-Import and use in App.jsx:
-```jsx
-import MyComponent from "./MyComponent";
+### Available Hooks
 
-// In App component
-<MyComponent prop1="value" />
+- **`useState`** — Manage component state
+- **`useEffect`** — Handle side effects
+- **`useCallback`** — Memoize functions for optimization
+- **`localStorage`** — Persist user session
+
+### Reusable Components
+
+Located in `src/components/`:
+
+- **`Button`** — Themed button with variants (primary, secondary, danger)
+- **`Card`** — Content container with icon and subtitle
+- **`FormGroup`** — Form field with label and validation
+- **`MetricCard`** — Stats display with icon
+- **`EmptyState`** — Placeholder for empty data
+- **`TabsContainer`** — Tab navigation
+- **`ProgressBar`** — Progress visualization
+
+Usage:
+```jsx
+import { Card, Button, FormGroup } from './components/UI';
+
+<Card title="My Card" subtitle="subtitle" icon={SomeIcon}>
+  <FormGroup label="Name">
+    <input type="text" required />
+  </FormGroup>
+  <Button variant="primary" onClick={handleClick}>
+    Click me
+  </Button>
+</Card>
 ```
 
-### State Management
-Uses React's built-in hooks:
-- `useState` - Component state
-- `useEffect` - Side effects
-- `useCallback` - Memoized callbacks (for optimization)
+## 📦 Build & Deployment
 
-For complex state, consider adding:
+### Development Build
+```bash
+npm run dev
+```
+
+### Production Build
+```bash
+# Create optimized production bundle
+npm run build
+
+# Preview production bundle locally
+npm run preview
+```
+
+Production build is optimized for:
+- Minimal bundle size
+- Tree-shaking unused code
+- Code splitting for faster initial load
+- Asset minification and compression
+
+## 🐛 Debugging
+
+### Browser DevTools
+1. Press **F12** to open DevTools
+2. Check **Console** tab for errors
+3. Use **Network** tab to inspect API calls
+4. Use **Elements** tab to inspect DOM
+
+### Common Issues
+
+**"Cannot POST /login"**
+- Ensure backend is running on http://localhost:8001
+- Check network tab for actual URL being called
+
+**"Styles not loading"**
+- Clear browser cache (Ctrl+Shift+Delete)
+- Restart dev server with `npm run dev`
+
+**"API calls timeout"**
+- Backend may be slow or unresponsive
+- Check backend terminal for errors
+- Verify network connectivity
+
+## 📚 Resources
+
+- **[React Documentation](https://react.dev/)** — Official React guide
+- **[Vite Documentation](https://vitejs.dev/)** — Build tool docs
+- **[MDN Web Docs](https://developer.mozilla.org/)** — Web standard reference
+- **[Backend API Docs](../backend/SERVER.md)** — API specification
+
+## 👥 Contributing
+
+When adding features:
+1. Create components in `src/components/`
+2. Use existing UI building blocks
+3. Follow the established styling patterns
+4. Test on multiple screen sizes (mobile, tablet, desktop)
+5. Add comments for complex logic
+
+---
+
+**Last Updated:** March 2026  
+**React Version:** 18+  
+**Node Version:** 16+
 - Context API
 - Redux or Zustand
 - TanStack Query (for server state)

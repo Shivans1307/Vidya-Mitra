@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { 
   FileText, 
   Zap, 
@@ -47,7 +48,34 @@ export function Dashboard({
   onAnswerChange,
   resumeFile,
   onResumeFileChange,
+  activeSection,
+  setActiveSection,
 }) {
+  const resultsRef = useRef(null);
+
+  // Auto-scroll to results section when activeSection changes
+  useEffect(() => {
+    if (!activeSection) return;
+    
+    // Map activeSection values to their corresponding element IDs
+    const sectionMap = {
+      'resume-results': 'resume-results-card',
+      'interview-results': 'interview-results-card',
+      'interview-questions': 'interview-questions-section',
+      'roadmap-results': 'roadmap-results-card',
+      'plan-results': 'plan-results-card',
+    };
+    
+    const elementId = sectionMap[activeSection];
+    if (elementId) {
+      setTimeout(() => {
+        const element = document.getElementById(elementId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    }
+  }, [activeSection]);
   const metrics = [
     {
       label: 'Resume Score',
@@ -74,8 +102,10 @@ export function Dashboard({
       {/* Overview Section */}
       <section className="section">
         <div className="section-header">
-          <h2>Your Dashboard</h2>
-          <p>Track your progress across all career development areas</p>
+          <div>
+            <h2>Your Career Dashboard</h2>
+            <p>Monitor your progress and unlock new opportunities</p>
+          </div>
         </div>
         
         <div className="metrics-grid">
@@ -88,7 +118,10 @@ export function Dashboard({
       {/* Action Cards Section */}
       <section className="section">
         <div className="section-header">
-          <h2>Get Started</h2>
+          <div>
+            <h2>AI-Powered Tools</h2>
+            <p>Enhance your professional profile and interview skills</p>
+          </div>
         </div>
 
         <div className="cards-grid">
@@ -97,7 +130,7 @@ export function Dashboard({
             <p className="card-description">
               Upload your resume for AI-powered analysis of skills, gaps, and improvements.
             </p>
-            <form onSubmit={onResumeUpload} className="form-stack">
+            <form onSubmit={(e) => { onResumeUpload(e); setActiveSection('resume-results'); }} className="form-stack">
               <FormGroup label="Resume File">
                 <input
                   type="file"
@@ -123,7 +156,7 @@ export function Dashboard({
             <p className="card-description">
               Generate actionable rewrite priorities based on your resume analysis.
             </p>
-            <form onSubmit={onResumePlanGenerate} className="form-stack">
+            <form onSubmit={(e) => { onResumePlanGenerate(e); setActiveSection('plan-results'); }} className="form-stack">
               <FormGroup label="Target Role">
                 <input
                   type="text"
@@ -153,7 +186,7 @@ export function Dashboard({
             <p className="card-description">
               Practice with AI-generated questions tailored to your target role.
             </p>
-            <form onSubmit={onInterviewStart} className="form-stack">
+            <form onSubmit={(e) => { onInterviewStart(e); setActiveSection('interview-questions'); }} className="form-stack">
               <FormGroup label="Target Role">
                 <input
                   type="text"
@@ -183,7 +216,7 @@ export function Dashboard({
             <p className="card-description">
               Create a personalized path with milestones and skill priorities.
             </p>
-            <form onSubmit={onRoadmapGenerate} className="form-stack">
+            <form onSubmit={(e) => { onRoadmapGenerate(e); setActiveSection('roadmap-results'); }} className="form-stack">
               <FormGroup label="Target Role">
                 <input
                   type="text"
@@ -212,14 +245,14 @@ export function Dashboard({
       </section>
 
       {/* Results Section */}
-      <section className="section">
+      <section className="section" id="resume-results-section">
         <div className="section-header">
           <h2>Results & Analysis</h2>
         </div>
 
         <div className="results-grid">
           {/* Resume Analysis Results */}
-          <Card title="Resume Analysis" subtitle="Insights" icon={FileText}>
+          <Card title="Resume Analysis" subtitle="Insights" icon={FileText} id="resume-results-card">
             {resumeResult ? (
               <>
                 <div className="score-badge">{resumeResult.score}%</div>
@@ -270,7 +303,7 @@ export function Dashboard({
           </Card>
 
           {/* Interview Feedback */}
-          <Card title="Interview Feedback" subtitle="Coaching" icon={Mic}>
+          <Card title="Interview Feedback" subtitle="Coaching" icon={Mic} id="interview-results-card">
             {interviewFeedback ? (
               <>
                 <div className="score-badge">{interviewFeedback.overall_score}%</div>
@@ -308,7 +341,7 @@ export function Dashboard({
           </Card>
 
           {/* Career Roadmap */}
-          <Card title="Career Roadmap" subtitle="Growth Plan" icon={Map}>
+          <Card title="Career Roadmap" subtitle="Growth Plan" icon={Map} id="roadmap-results-card">
             {careerPlan ? (
               <>
                 {careerPlan.priority_skills?.length > 0 && (
@@ -354,7 +387,7 @@ export function Dashboard({
 
           {/* Resume Plan */}
           {resumePlan && (
-            <Card title="Resume Optimization Plan" subtitle="Next Steps" icon={Zap}>
+            <Card title="Resume Optimization Plan" subtitle="Next Steps" icon={Zap} id="plan-results-card">
               <h4>{resumePlan.headline}</h4>
               <p className="card-description">{resumePlan.summary}</p>
 
@@ -502,7 +535,35 @@ export function Dashboard({
                 </div>
 
                 <div className="recommendation-action">
-                  <button className="explore-btn" title="View course details">
+                  <button 
+                    className="explore-btn" 
+                    title="View course details"
+                    onClick={() => {
+                      // Try to open course URL if available
+                      if (item.url || item.course_url || item.link) {
+                        window.open(item.url || item.course_url || item.link, '_blank');
+                      } else {
+                        // Generate search URL for the course
+                        const provider = item.provider.toLowerCase().replace(/\s+/g, '');
+                        const courseTitle = encodeURIComponent(item.title);
+                        let searchUrl = '#';
+                        
+                        if (provider.includes('coursera')) {
+                          searchUrl = `https://www.coursera.org/search?query=${courseTitle}`;
+                        } else if (provider.includes('udemy')) {
+                          searchUrl = `https://www.udemy.com/search/?q=${courseTitle}`;
+                        } else if (provider.includes('linkedin')) {
+                          searchUrl = `https://www.linkedin.com/learning/search?keywords=${courseTitle}`;
+                        } else if (provider.includes('openacademy')) {
+                          searchUrl = `https://www.google.com/search?q=${courseTitle} openacademy`;
+                        } else {
+                          searchUrl = `https://www.google.com/search?q=${courseTitle}+${encodeURIComponent(item.provider)}`;
+                        }
+                        
+                        window.open(searchUrl, '_blank');
+                      }
+                    }}
+                  >
                     Go
                   </button>
                 </div>
@@ -518,7 +579,7 @@ export function Dashboard({
 
       {/* Interview Session */}
       {interviewSession && (
-        <section className="section">
+        <section className="section" id="interview-questions-section">
           <Card title="Interview Questions" subtitle="Current Session" icon={Mic}>
             <form onSubmit={onInterviewSubmit} className="interview-form">
               {interviewSession.questions?.map((question, index) => (

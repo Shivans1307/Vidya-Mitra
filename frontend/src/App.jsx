@@ -53,6 +53,7 @@ function App() {
   const [authForm, setAuthForm] = useState(signupDefaults);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [activeSection, setActiveSection] = useState("overview");
 
   useEffect(() => {
     if (!token) return;
@@ -258,6 +259,8 @@ function App() {
             }}
             resumeFile={resumeFile}
             onResumeFileChange={(e) => setResumeFile(e.target.files?.[0] || null)}
+            activeSection={activeSection}
+            setActiveSection={setActiveSection}
           />
         )}
       </div>

@@ -1,103 +1,99 @@
-# VidyaMitra - Getting Started Guide
+# VidyaMitra - Quick Start Guide
 
-Fast setup for running VidyaMitra locally on your machine.
+Get up and running with VidyaMitra in just a few minutes.
 
 ## ⚡ 2-Minute Setup
 
-### Windows Users
+### Step 1: Open Two Terminals/Command Prompts
 
-**Terminal 1 - Start Backend:**
-```
-cd backend
-python run.py
-```
-
-**Terminal 2 - Start Frontend:**
-```
-cd frontend
-npm run dev
-```
-
-**Then:** Open http://localhost:5173 in your browser
-
----
-
-### macOS/Linux Users
-
-**Terminal 1 - Start Backend:**
+### Step 2: Start Backend (Terminal 1)
 ```bash
 cd backend
 python run.py
 ```
+✅ Backend running on http://localhost:8001
 
-**Terminal 2 - Start Frontend:**
+### Step 3: Start Frontend (Terminal 2)
 ```bash
 cd frontend
 npm run dev
 ```
+✅ Frontend running on http://localhost:5173
 
-**Then:** Open http://localhost:5173 in your browser
+### Step 4: Open Your Application
+Navigate to http://localhost:5173 in your web browser
 
 ---
 
-## 🎯 What's Running
+## 📊 System Status
 
-| What | URL | Port |
-|------|-----|------|
-| Frontend (Your App) | http://localhost:5173 | 5173 |
-| Backend (API) | http://localhost:8001 | 8001 |
-| API Docs | http://localhost:8001/docs | 8001 |
+| Service | URL | Status |
+|---------|-----|--------|
+| 🎨 Frontend | http://localhost:5173 | Interactive UI |
+| 🔌 Backend API | http://localhost:8001 | REST API |
+| 📖 API Documentation | http://localhost:8001/docs | Swagger UI |
 
-## 📋 Creating Your First Account
+## 🔐 Create Your First Account
 
-When you sign up in the app:
-- **Name:** Enter any name (2+ characters)
-- **Email:** Use a unique email (you can only register once per email)
-- **Password:** Use 8+ characters
-- **Career Goal:** Your target role/goal (3+ characters)
-- **Experience Level:** Select from the dropdown
+When signing up, provide:
+- **Name** — Your full name (2+ characters)
+- **Email** — Unique email address (one account per email)
+- **Password** — Strong password (8+ characters)
+- **Career Goal** — Your target role (e.g., "Data Scientist", "Product Manager")
+- **Experience Level** — Your professional level
 
-## 🛠️ Troubleshooting
+## 🚀 First Steps After Signup
 
-### "Port already in use"
-If port 8001 or 5173 is already in use:
+1. **Upload Your Resume** → Get AI-powered analysis
+2. **Practice Interview Questions** → Prepare with mock interviews
+3. **Build Career Roadmap** → Create a personalized growth plan
+4. **Review Recommendations** → Access learning resources
 
-**Backend (change port):**
+## 🔧 Troubleshooting
+
+### ❌ "Port Already in Use"
+
+**To use a different port:**
+
+Backend (change to port 8002):
 ```bash
-# Windows - edit backend\.env
-# Set: SERVER_PORT=8002
+cd backend
+# Edit .env file and set: SERVER_PORT=8002
 python run.py
 ```
 
-**Frontend (change port):**
+Frontend (change to port 3000):
 ```bash
+cd frontend
 npm run dev -- --port 3000
 ```
 
-### "Command not found" (start.sh)
+### ❌ "Command Not Found: npm"
+Install Node.js from https://nodejs.org/ and restart your terminal.
+
+### ❌ "Command Not Found: python"
+Install Python 3.8+ from https://www.python.org/ and restart your terminal.
+
+### ❌ "Module not found" (Backend)
 ```bash
-chmod +x start.sh   # Make it executable
-./start.sh          # Try again
+cd backend
+pip install -r requirements.txt
 ```
 
-### "npm: command not found"
-- Install Node.js from https://nodejs.org/
-- Restart your terminal
+### ❌ "Connection Refused"
+Verify:
+- ✅ Both terminals show "running" messages
+- ✅ Backend is running on port 8001
+- ✅ Frontend is running on port 5173
+- ✅ Open browser console (F12) to check for errors
 
-### "python: command not found"
-- Install Python from https://www.python.org/
-- Restart your terminal
+---
 
-### Still not connecting?
-1. Both servers running? ✅
-2. Check browser console (F12) for errors
-3. Backend running on http://localhost:8001?
-4. Frontend connecting to right API?
+## 📚 Need More Help?
 
-## 📚 Full Documentation
-
-- **[Backend Setup](./backend/SERVER.md)** - Detailed backend guide
-- **[Frontend Setup](./frontend/FRONTEND.md)** - Detailed frontend guide
+- **[Backend Documentation](./backend/SERVER.md)** — Detailed setup guide
+- **[Frontend Documentation](./frontend/FRONTEND.md)** — Frontend configuration
+- **[Main README](./README.md)** — Project overview
 - **[Main README](./README.md)** - Complete project documentation
 
 ## 🚀 Next Steps

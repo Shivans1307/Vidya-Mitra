@@ -1,14 +1,16 @@
-import { LogOut, User, Settings } from 'lucide-react';
+import { LogOut, User, Settings, Sparkles } from 'lucide-react';
 
 export function Header({ user, onSignOut }) {
   return (
     <header className="header">
       <div className="header-container">
         <div className="header-brand">
-          <div className="brand-logo">VM</div>
+          <div className="brand-logo">
+            <Sparkles size={24} />
+          </div>
           <div>
             <h1 className="brand-title">VidyaMitra</h1>
-            <p className="brand-subtitle">AI-Powered Career Growth</p>
+            <p className="brand-subtitle">Career Intelligence Platform</p>
           </div>
         </div>
         
@@ -16,11 +18,11 @@ export function Header({ user, onSignOut }) {
           <div className="header-user">
             <div className="user-info">
               <div className="user-avatar">
-                <User size={22} />
+                <User size={24} />
               </div>
               <div>
                 <div className="user-name">{user.name}</div>
-                <div className="user-goal">🎯 {user.career_goal}</div>
+                <div className="user-goal">{user.career_goal}</div>
               </div>
             </div>
             <div className="header-actions">
@@ -29,7 +31,7 @@ export function Header({ user, onSignOut }) {
                 title="Settings"
                 aria-label="Settings"
               >
-                <Settings size={18} />
+                <Settings size={20} />
               </button>
               <button 
                 className="btn-icon" 
@@ -37,7 +39,7 @@ export function Header({ user, onSignOut }) {
                 title="Sign out"
                 aria-label="Sign out"
               >
-                <LogOut size={18} />
+                <LogOut size={20} />
               </button>
             </div>
           </div>
